@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AN Studio — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --charcoal: #141414;
+    --graphite: #1E1E1E;
+    --smoke: #2A2A2A;
+    --ash: #3D3D3D;
+    --silver: #8A8A8A;
+    --mist: #C4C4C4;
+    --white: #F5F3EF;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-bottom: 1px solid var(--ash);
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, #1a1a1a 0%, var(--black) 100%);
+  }
+
+  .cover-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  .cover-line-top {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    right: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ash), transparent);
+    animation: lineReveal 1.5s ease forwards;
+    transform-origin: left;
+  }
+
+  .cover-line-bottom {
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    right: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ash), transparent);
+    animation: lineReveal 1.5s ease 0.2s forwards;
+    transform-origin: left;
+  }
+
+  @keyframes lineReveal {
+    from { transform: scaleX(0); opacity: 0; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    position: relative;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .monogram {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .monogram svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover-title {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: relative;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+
+  .cover-title span {
+    color: var(--gold);
+  }
+
+  .cover-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    margin-top: 16px;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .cover-tagline {
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--mist);
+    margin-top: 32px;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    padding: 100px 60px;
+    border-bottom: 1px solid var(--graphite);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--graphite);
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    margin-bottom: 48px;
+  }
+
+  /* ─── LOGO SECTION ─── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .logo-cell {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .logo-cell.dark { background: var(--charcoal); }
+  .logo-cell.light { background: var(--white); }
+  .logo-cell.gold-bg { background: var(--gold); }
+  .logo-cell.black { background: var(--black); border: 1px solid var(--graphite); }
+
+  .logo-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  .logo-cell.light .logo-cell-label { color: var(--ash); }
+  .logo-cell.gold-bg .logo-cell-label { color: rgba(0,0,0,0.5); }
+
+  /* ─── MONOGRAM VARIANTS ─── */
+  .mono-sm { width: 80px; height: 80px; }
+  .mono-md { width: 120px; height: 120px; }
+  .mono-lg { width: 160px; height: 160px; }
+
+  /* ─── WORDMARK ─── */
+  .wordmark {
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .wordmark-dark { color: var(--white); }
+  .wordmark-light { color: var(--black); }
+  .wordmark-gold { color: var(--black); }
+
+  /* ─── COLOR PALETTE ─── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+  }
+
+  .color-swatch {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .color-swatch:hover { transform: scaleY(1.05); transform-origin: bottom; }
+
+  .color-swatch-bar {
+    width: 100%;
+    height: 100%;
+  }
+
+  .color-info {
+    padding: 20px 16px;
+    background: var(--charcoal);
+  }
+
+  .color-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--mist);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .color-hex {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .palette-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .swatch-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .swatch-color {
+    height: 100px;
+  }
+
+  .swatch-meta {
+    background: var(--charcoal);
+    padding: 16px;
+  }
+
+  .swatch-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--silver);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .swatch-hex {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .type-specimen {
+    margin-bottom: 60px;
+    padding: 48px;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .type-specimen::before {
+    content: attr(data-weight);
+    position: absolute;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 100px;
+    color: var(--graphite);
+    line-height: 1;
+  }
+
+  .type-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .type-display {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .type-display-italic {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .type-body {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--mist);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    max-width: 600px;
+    margin-top: 24px;
+  }
+
+  .type-mono-specimen {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--silver);
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  .font-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .font-card {
+    background: var(--charcoal);
+    padding: 48px;
+  }
+
+  .font-card-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .font-card-use {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--silver);
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .font-card-sample-serif {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .font-card-sample-mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    color: var(--mist);
+  }
+
+  /* ─── USAGE ─── */
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .usage-card {
+    background: var(--charcoal);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .usage-card-preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .usage-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Business card mock */
+  .bcard {
+    width: 280px;
+    height: 160px;
+    background: var(--black);
+    border: 1px solid var(--ash);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  .bcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .bcard-mono {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bcard-name {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-align: right;
+  }
+
+  .bcard-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  .bcard-bottom {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: var(--silver);
+    letter-spacing: 0.15em;
+  }
+
+  /* Avatar mock */
+  .avatar-mock {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--graphite);
+    border: 1px solid var(--ash);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    padding: 60px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--ash);
+    text-transform: uppercase;
+  }
+
+  .footer-name {
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--silver);
+    margin: 16px 0;
+  }
+
+  /* ─── DIVIDERS ─── */
+  .full-border { border-bottom: 1px solid var(--graphite); }
+
+  @media (max-width: 768px) {
+    .logo-grid, .usage-grid, .font-pair { grid-template-columns: 1fr; }
+    .palette-row { grid-template-columns: repeat(3, 1fr); }
+    .section { padding: 60px 24px; }
+    .cover-line-top, .cover-line-bottom { left: 24px; right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-line-top"></div>
+  <div class="cover-line-bottom"></div>
+
+  <div class="cover-label">Brand Identity System · 2025</div>
+
+  <div class="monogram">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="100" cy="100" r="96" stroke="#2A2A2A" stroke-width="1"/>
+      <circle cx="100" cy="100" r="88" stroke="#3D3D3D" stroke-width="0.5"/>
+      <!-- Gold accent arc -->
+      <path d="M 100 12 A 88 88 0 0 1 188 100" stroke="#C9A96E" stroke-width="1" fill="none"/>
+      <!-- A letter -->
+      <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#F5F3EF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- N letter -->
+      <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Bottom text arc placeholder dots -->
+      <circle cx="64" cy="176" r="1" fill="#3D3D3D"/>
+      <circle cx="80" cy="181" r="1" fill="#3D3D3D"/>
+      <circle cx="100" cy="183" r="1" fill="#3D3D3D"/>
+      <circle cx="120" cy="181" r="1" fill="#3D3D3D"/>
+      <circle cx="136" cy="176" r="1" fill="#3D3D3D"/>
+    </svg>
+  </div>
+
+  <div class="cover-title">AN <span>Studio</span></div>
+  <div class="cover-sub">Namazbek Munduzbaev · IT & Design</div>
+  <div class="cover-tagline">Build. Design. Innovate.</div>
+</div>
+
+<!-- ═══ LOGO ═══ -->
+<div style="max-width:1200px;margin:0 auto;" class="full-border">
+  <div class="section">
+    <div class="section-label">01 — Logo & Monogram</div>
+    <div class="section-title">Identity Marks</div>
+  </div>
+  <div class="logo-grid">
+
+    <!-- Dark bg -->
+    <div class="logo-cell dark">
+      <svg class="mono-lg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="96" stroke="#3D3D3D" stroke-width="1"/>
+        <circle cx="100" cy="100" r="88" stroke="#2A2A2A" stroke-width="0.5"/>
+        <path d="M 100 12 A 88 88 0 0 1 188 100" stroke="#C9A96E" stroke-width="1.5" fill="none"/>
+        <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#F5F3EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="wordmark wordmark-dark">AN Studio</div>
+      <div class="logo-cell-label">Primary — Dark Background</div>
+    </div>
+
+    <!-- Light bg -->
+    <div class="logo-cell light">
+      <svg class="mono-lg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="96" stroke="#C4C4C4" stroke-width="1"/>
+        <circle cx="100" cy="100" r="88" stroke="#D0D0D0" stroke-width="0.5"/>
+        <path d="M 100 12 A 88 88 0 0 1 188 100" stroke="#9A7A4E" stroke-width="1.5" fill="none"/>
+        <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#9A7A4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="wordmark wordmark-light">AN Studio</div>
+      <div class="logo-cell-label" style="color:#888;">Reversed — Light Background</div>
+    </div>
+
+    <!-- Black bg minimal -->
+    <div class="logo-cell black">
+      <svg class="mono-md" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#F5F3EF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#C9A96E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-cell-label">Monogram Only — Minimal</div>
+    </div>
+
+    <!-- Gold bg -->
+    <div class="logo-cell gold-bg">
+      <svg class="mono-md" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="96" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+        <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="rgba(0,0,0,0.5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-cell-label">Gold Accent Version</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ COLOR PALETTE ═══ -->
+<div style="max-width:1200px;margin:0 auto;" class="full-border">
+  <div class="section">
+    <div class="section-label">02 — Color Palette</div>
+    <div class="section-title">Colour System</div>
+  </div>
+
+  <div style="padding: 0 60px 60px; display:flex; flex-direction:column; gap:2px;">
+
+    <div class="palette-row">
+      <div class="swatch-block">
+        <div class="swatch-color" style="background:#0A0A0A;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Noir</span>
+          <span class="swatch-hex">#0A0A0A</span>
+        </div>
+      </div>
+      <div class="swatch-block">
+        <div class="swatch-color" style="background:#141414;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Charcoal</span>
+          <span class="swatch-hex">#141414</span>
+        </div>
+      </div>
+      <div class="swatch-block">
+        <div class="swatch-color" style="background:#1E1E1E;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Graphite</span>
+          <span class="swatch-hex">#1E1E1E</span>
+        </div>
+      </div>
+      <div class="swatch-block">
+        <div class="swatch-color" style="background:#3D3D3D;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Ash</span>
+          <span class="swatch-hex">#3D3D3D</span>
+        </div>
+      </div>
+      <div class="swatch-block">
+        <div class="swatch-color" style="background:#8A8A8A;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Silver</span>
+          <span class="swatch-hex">#8A8A8A</span>
+        </div>
+      </div>
+      <div class="swatch-block">
+        <div class="swatch-color" style="background:#F5F3EF;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Ivory</span>
+          <span class="swatch-hex">#F5F3EF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-row">
+      <div class="swatch-block" style="grid-column: span 3;">
+        <div class="swatch-color" style="background: linear-gradient(135deg, #C9A96E 0%, #E8D5A3 50%, #C9A96E 100%); height:80px;"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">Gold — Primary Accent</span>
+          <span class="swatch-hex">#C9A96E · #E8D5A3</span>
+        </div>
+      </div>
+      <div class="swatch-block" style="grid-column: span 3; display:none;"></div>
+    </div>
+
+    <div style="padding: 32px; background: var(--charcoal); margin-top: 2px;">
+      <p style="font-family:'DM Mono',monospace; font-size:10px; color:var(--silver); letter-spacing:0.2em; line-height:2;">
+        PRIMARY BG — #0A0A0A &nbsp;·&nbsp; SECONDARY BG — #141414 &nbsp;·&nbsp; ACCENT — #C9A96E &nbsp;·&nbsp; TEXT PRIMARY — #F5F3EF &nbsp;·&nbsp; TEXT SECONDARY — #8A8A8A
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ TYPOGRAPHY ═══ -->
+<div style="max-width:1200px;margin:0 auto;" class="full-border">
+  <div class="section">
+    <div class="section-label">03 — Typography</div>
+    <div class="section-title">Type System</div>
+  </div>
+
+  <div style="padding: 0 60px 60px; display:flex; flex-direction:column; gap:2px;">
+
+    <div class="font-pair">
+      <div class="font-card">
+        <span class="font-card-name">Cormorant Garamond</span>
+        <span class="font-card-use">Headlines · Display · Brand name</span>
+        <div class="font-card-sample-serif">AN Studio<br><span style="font-style:italic;color:var(--gold);">Elegant.</span></div>
+        <div style="margin-top:24px; font-size:13px; font-weight:300; color:var(--silver); letter-spacing:0.05em; line-height:1.8;">
+          Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm<br>
+          Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz<br>
+          0 1 2 3 4 5 6 7 8 9
+        </div>
+      </div>
+      <div class="font-card">
+        <span class="font-card-name">DM Mono</span>
+        <span class="font-card-use">Labels · Tags · Code · UI elements</span>
+        <div class="font-card-sample-mono">AN_STUDIO<br>v.2025.01</div>
+        <div style="margin-top:24px; font-family:'DM Mono',monospace; font-size:11px; font-weight:300; color:var(--silver); letter-spacing:0.1em; line-height:2;">
+          A B C D E F G H I J K L M<br>
+          N O P Q R S T U V W X Y Z<br>
+          0 1 2 3 4 5 6 7 8 9
+        </div>
+      </div>
+    </div>
+
+    <div class="type-specimen" data-weight="300">
+      <span class="type-label">Display · Cormorant Garamond Light 300</span>
+      <div class="type-display">
+        Build. Design.<br>
+        <span class="type-display-italic">Innovate.</span>
+      </div>
+      <div class="type-body">
+        Namazbek Munduzbaev — IT Engineer & Designer based in Kyrgyzstan.
+        Crafting digital products with precision and purpose.
+      </div>
+    </div>
+
+    <div style="background:var(--charcoal); padding:48px;">
+      <span class="type-label">UI Labels · DM Mono Light</span>
+      <div class="type-mono-specimen">
+        PROJECT_001 · CARGO TRACKING SYSTEM<br>
+        PROJECT_002 · ONOI PARK · QR MANAGEMENT<br>
+        PROJECT_003 · AN STUDIO · BRAND IDENTITY<br>
+        STATUS: ACTIVE · BUILD: 2025
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ USAGE ═══ -->
+<div style="max-width:1200px;margin:0 auto;" class="full-border">
+  <div class="section">
+    <div class="section-label">04 — Applications</div>
+    <div class="section-title">Brand in Use</div>
+  </div>
+
+  <div style="padding:0 60px 60px;">
+    <div class="usage-grid">
+
+      <!-- Business Card -->
+      <div class="usage-card">
+        <div class="usage-card-preview">
+          <div class="bcard">
+            <div class="bcard-top">
+              <svg class="bcard-mono" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="96" stroke="#3D3D3D" stroke-width="1.5"/>
+                <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#F5F3EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#C9A96E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <div class="bcard-name">Namazbek<br>Munduzbaev</div>
+                <div class="bcard-title">IT Engineer · Designer</div>
+              </div>
+            </div>
+            <div class="bcard-bottom">
+              AN STUDIO · @anstudio · Kyrgyzstan
+            </div>
+          </div>
+        </div>
+        <div class="usage-card-label">Business Card</div>
+      </div>
+
+      <!-- Avatar / Profile -->
+      <div class="usage-card">
+        <div class="usage-card-preview">
+          <div class="avatar-mock">
+            <svg width="80" height="80" viewBox="0 0 200 200" fill="none">
+              <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#F5F3EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#C9A96E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="usage-card-label">Profile / Avatar</div>
+      </div>
+
+      <!-- Telegram header mock -->
+      <div class="usage-card" style="background:var(--graphite);">
+        <div class="usage-card-preview" style="flex-direction:column; gap:16px;">
+          <div style="width:280px; background:#1a1a1a; border-radius:8px; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,0.5);">
+            <div style="background:var(--charcoal); padding:20px 20px 16px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--ash);">
+              <div style="width:42px;height:42px;border-radius:50%;background:var(--graphite);border:1px solid var(--ash);display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 200 200" fill="none">
+                  <path d="M 44 148 L 72 52 L 100 148 M 55 116 L 89 116" stroke="#F5F3EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 108 148 L 108 52 L 156 148 L 156 52" stroke="#C9A96E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:13px;letter-spacing:0.1em;color:var(--white);">AN STUDIO</div>
+                <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:0.2em;margin-top:2px;">@anstudio</div>
+              </div>
+            </div>
+            <div style="padding:16px 20px;display:flex;flex-direction:column;gap:8px;">
+              <div style="background:var(--smoke);padding:12px;border-radius:4px;border-left:2px solid var(--gold);">
+                <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--silver);letter-spacing:0.15em;">Latest post</div>
+                <div style="font-size:12px;color:var(--mist);margin-top:4px;font-weight:300;">New project launched ✦</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="usage-card-label">Telegram Channel</div>
+      </div>
+
+      <!-- Signature -->
+      <div class="usage-card">
+        <div class="usage-card-preview" style="flex-direction:column; gap:8px;">
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;">AN</div>
+            <div style="width:40px;height:1px;background:var(--gold);margin:8px auto;"></div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.3em;color:var(--silver);">NAMAZBEK MUNDUZBAEV</div>
+            <div style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--gold);margin-top:4px;">IT ENGINEER · DESIGNER</div>
+          </div>
+        </div>
+        <div class="usage-card-label">Email Signature</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div class="footer-mono">Brand Identity System · AN Studio</div>
+  <div class="footer-name">Namazbek Munduzbaev</div>
+  <div class="footer-mono">© 2025 · All Rights Reserved</div>
+</div>
+
+</body>
+</html>
